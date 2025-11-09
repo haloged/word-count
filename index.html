@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>字数统计工具</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="./index.css">
+    <link rel="shotcut icon" href="favicon.svg" type="image/x-icon">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calculator"></i> 专业字数统计工具</h1>
+            <p class="subtitle">精准统计中英文内容，支持不带标点的中文字数统计，适用于各类写作场景</p>
+        </header>
+        
+        <div class="input-area">
+            <textarea id="content" placeholder="在此输入或粘贴您的文字内容..."></textarea>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card" title="包含所有字符（空格、标点、换行符等）">
+                <div class="stat-icon">
+                    <i class="fas fa-th-large"></i>
+                </div>
+                <div class="stat-label">总字符数</div>
+                <div class="stat-value" id="total-chars">0</div>
+                <div class="stat-description">(含空格和标点)</div>
+            </div>
+            
+            <div class="stat-card" title="排除空格、制表符和换行符后的字符总数">
+                <div class="stat-icon">
+                    <i class="fas fa-font"></i>
+                </div>
+                <div class="stat-label">有效字数</div>
+                <div class="stat-value" id="word-count">0</div>
+                <div class="stat-description">(不含空格)</div>
+            </div>
+            
+            <div class="stat-card chinese-card" title="包含汉字和中文标点符号">
+                <div class="stat-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="stat-label">中文字数</div>
+                <div class="stat-value" id="chinese-count">0</div>
+                <div class="stat-description">(含中文标点)</div>
+            </div>
+            
+            <div class="stat-card chinese-card" title="只统计汉字，排除所有标点符号">
+                <div class="stat-icon">
+                    <i class="fas fa-filter"></i>
+                </div>
+                <div class="stat-label">纯净中文</div>
+                <div class="stat-value" id="pure-chinese-count">0</div>
+                <div class="stat-description">(无标点)</div>
+            </div>
+        </div>
+        
+        <div class="limit-warning" id="warning">
+            <i class="fas fa-exclamation-triangle"></i> 超过字数限制！
+        </div>
+        
+        <div class="controls">
+            <div class="limit-control">
+                <label for="max-chars"><i class="fas fa-ruler-combined"></i> 最大字数限制:</label>
+                <input type="number" id="max-chars" min="1" max="10000" value="1000">
+            </div>
+            <div class="buttons">
+                <button class="btn btn-clear" id="clear-btn">
+                    <i class="fas fa-trash-alt"></i> 清空内容
+                </button>
+                <button class="btn btn-analyze" id="analyze-btn">
+                    <i class="fas fa-chart-bar"></i> 详细分析
+                </button>
+            </div>
+        </div>
+        
+        <div class="analysis-section" id="analysis-section">
+            <div class="analysis-header" id="analysis-header">
+                <i class="fas fa-chart-pie"></i> 文本详细分析
+                <i class="fas fa-chevron-down toggle-icon"></i>
+            </div>
+            <div class="analysis-content">
+                <div class="analysis-grid" id="analysis-grid">
+                    <!-- 分析内容将通过JS填充 -->
+                </div>
+                <div class="analysis-suggestions">
+                    <div class="suggestion-title">
+                        <i class="fas fa-lightbulb"></i> 优化建议
+                    </div>
+                    <div id="suggestions-list">
+                        <!-- 建议内容将通过JS填充 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 haloged | 本地处理，隐私安全 | 精准 · 高效 · 全面</p>
+        </footer>
+    </div>
+
+   <script src="./index.js"></script>
+</body>
+</html>
